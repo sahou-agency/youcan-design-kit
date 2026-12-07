@@ -6,10 +6,11 @@ Original, readable design system for YouCan stores. One small `loader.js` maps a
 
 ```
 loader.js                  domain -> design mapping, loads files from jsDelivr
-designs/atelier/
+designs/atelier/           men's design (ivory / ink / brass), live on souqexpresse
+designs/cosmetics/         cosmetics design "Hidaya" (blush / cream / rose, rounded, circular category bubbles)
   config.js                brand, logo, menu, WhatsApp number, announcement text
-  design.css               styles (RTL, Arabic, ivory / ink / brass)
-  design.js                injects header, drawer, WhatsApp button, card reveal
+  design.css               styles (RTL, Arabic)
+  design.js                injects header, bottom-sheet menu, WhatsApp button, card reveal
   slider.js                product image slider (hand-rolled, swipe, pill pagination)
   cod.js                   cash-on-delivery order form (our own markup/style)
 test/index.html, demo.html local test pages
@@ -19,19 +20,26 @@ test/index.html, demo.html local test pages
 
 1. Repo: https://github.com/sahou-agency/youcan-design-kit (public, jsDelivr needs a public repo).
 2. `GITHUB_USER` and `REPO` are already set in `loader.js`.
-3. (Recommended) create a release tag `v1.0.0` and set `VERSION = "v1.0.0"`. jsDelivr caches `main`; a tag is stable. To refresh `main`, open `https://purge.jsdelivr.net/gh/sahou-agency/youcan-design-kit@main/loader.js`.
-4. Check it opens: `https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.0.0/loader.js`.
+3. (Recommended) create a release tag `v1.1.0` and set `VERSION = "v1.1.0"`. jsDelivr caches `main`; a tag is stable. To refresh `main`, open `https://purge.jsdelivr.net/gh/sahou-agency/youcan-design-kit@main/loader.js`.
+4. Check it opens: `https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.1.0/loader.js`.
 
 ## Install on a YouCan store
 
 1. YouCan admin > Store > Themes (or Settings > Custom code / Scripts, depending on your plan) and open the theme code editor.
 2. In `layout` / the main layout file, before `</body>`, add:
    ```html
-   <script src="https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.0.0/loader.js"></script>
+   <script src="https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.1.0/loader.js"></script>
    ```
 3. Add the store's hostname to `STORES` in `loader.js`, commit, tag a new version.
 4. Edit `designs/atelier/config.js` for the client's brand, logo, menu links and WhatsApp number.
 5. Reload the store. Unknown domains are ignored, so the loader is safe to add everywhere.
+
+## Designs and stores
+
+| Design | Look | Store |
+| --- | --- | --- |
+| `atelier` | men's, ivory / ink / brass, square corners | souqexpresse.youcan.store |
+| `cosmetics` | beauty, blush / rose, soft and rounded | elitedxn.youcan.store |
 
 ## Add a new design
 
