@@ -27,9 +27,10 @@
       '<a class="sx-brand" href="/"><i class="sx-mark"></i><span>' + esc(C.brand) + "</span></a>" +
       '<nav class="sx-nav" aria-label="القائمة الرئيسية">' + navLinks + "</nav>" +
       '<div class="sx-actions">' +
-        '<form class="sx-search" action="/search" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن حذاء..." aria-label="بحث" autocomplete="off"><button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button></form>' +
+        '<button type="button" class="sx-sbtn" aria-label="بحث"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>' +
         '<a class="sx-cart" href="/cart" aria-label="السلة"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg></a>' +
       "</div>" +
+    '<form class="sx-srow" action="/search" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن حذاء..." aria-label="البحث عن منتج" autocomplete="off"><button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button></form>' +
     "</header>" +
     '<div class="sx-overlay" aria-hidden="true"><nav>' + links + '</nav><p>' + esc(C.brand) + " · " + esc(C.brandAr || "") + "</p></div>" +
     (C.whatsapp
@@ -42,6 +43,19 @@
   (C.hideSelectors || []).forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el) { if (!root.contains(el)) el.setAttribute("data-sx-hidden", ""); });
   });
+
+  // Search: the round icon in the header opens a bar (input + button) under the header
+  var srow = root.querySelector(".sx-srow"), sinp = srow.querySelector("input"), sbtn = root.querySelector(".sx-sbtn");
+  function sopen(on) {
+    root.classList.toggle("sx-sopen", on);
+    sbtn.setAttribute("aria-expanded", on);
+    if (on) setTimeout(function () { sinp.focus(); }, 60);
+  }
+  sbtn.addEventListener("click", function () { sopen(!root.classList.contains("sx-sopen")); });
+  srow.addEventListener("submit", function (e) { if (!sinp.value.trim()) { e.preventDefault(); sinp.focus(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") sopen(false); });
+  document.addEventListener("click", function (e) { if (root.classList.contains("sx-sopen") && !e.target.closest(".sx-srow, .sx-sbtn")) sopen(false); });
+  if (location.pathname.indexOf("/search") === 0) { sinp.value = new URLSearchParams(location.search).get("q") || ""; }
 
   // Menu overlay
   var btn = root.querySelector(".sx-menu-btn"), ov = root.querySelector(".sx-overlay");
