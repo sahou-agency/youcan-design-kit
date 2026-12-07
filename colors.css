@@ -1,0 +1,51 @@
+/* ============================================================
+   COLORS  -  ألوان التصاميم (colorstyles)
+   كل لون = بلوك صغير واحد. الاستعمال ف stores.txt:
+       newstore.youcan.store = Them1 colorstyles="brown"
+
+   كيف تزيد لون جديد؟
+   1) انسخ "القالب" لي لتحت كامل.
+   2) حطو ف آخر هاد الملف (تحت آخر لون)، بدّل السمية و الألوان.
+   3) Commit، و من بعد ~5 دقايق استعمل السمية ف stores.txt.
+   (ما كاين حتى شي حاجة أخرى تبدلها.)
+
+   --kit-main  = اللون الأساسي (الأزرار، الأيقونات، الخطوط)
+   --kit-light = نسخة أفتح منه (التدرجات والتفاصيل)
+   الصور كتبقى بألوانها.
+
+   ---------- القالب (نسخ/لصق) ----------
+   html[data-kit-color="newname"], html[data-kit-color="سميتو-بالعربية"] {
+     --kit-main: #8a5a3c;
+     --kit-light: #c08a62;
+   }
+   ============================================================ */
+
+/* الربط مع التصاميم - ما تلمسوش */
+html[data-kit-color] {
+  --sx-acc: var(--kit-main); --sx-acc2: var(--kit-light);
+  --atl-brass: var(--kit-main);
+  --hd-rose: var(--kit-main); --hd-rose-soft: var(--kit-light);
+}
+
+/* ---------- الألوان ---------- */
+
+/* بني */
+html[data-kit-color="brown"], html[data-kit-color="بني"] { --kit-main: #8a5a3c; --kit-light: #c08a62; }
+/* برتقالي */
+html[data-kit-color="orange"], html[data-kit-color="برتقالي"] { --kit-main: #d4561f; --kit-light: #ff7a3d; }
+/* أحمر */
+html[data-kit-color="red"], html[data-kit-color="احمر"], html[data-kit-color="أحمر"] { --kit-main: #c62d2d; --kit-light: #ef6a5b; }
+/* ذهبي */
+html[data-kit-color="gold"], html[data-kit-color="ذهبي"] { --kit-main: #b08d57; --kit-light: #d9b97d; }
+/* أخضر */
+html[data-kit-color="green"], html[data-kit-color="اخضر"], html[data-kit-color="أخضر"] { --kit-main: #2f7d57; --kit-light: #6bbf92; }
+/* أزرق */
+html[data-kit-color="blue"], html[data-kit-color="ازرق"], html[data-kit-color="أزرق"] { --kit-main: #2a62c9; --kit-light: #6fa0f0; }
+/* بنفسجي */
+html[data-kit-color="purple"], html[data-kit-color="بنفسجي"] { --kit-main: #6b3fa0; --kit-light: #a77fdc; }
+/* وردي */
+html[data-kit-color="pink"], html[data-kit-color="وردي"] { --kit-main: #d6457f; --kit-light: #f08db4; }
+/* تركوازي */
+html[data-kit-color="teal"], html[data-kit-color="تركوازي"] { --kit-main: #0f8b8d; --kit-light: #5ec4c6; }
+/* أسود */
+html[data-kit-color="black"], html[data-kit-color="اسود"], html[data-kit-color="أسود"] { --kit-main: #1c1c1c; --kit-light: #6a6a6a; }
