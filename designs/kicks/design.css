@@ -241,7 +241,7 @@ html .sx-bubble:hover em { background: var(--sx-acc); transform: translateY(-2px
 #sx-root .sx-actions { display: flex; align-items: center; gap: 10px; }
 @media (min-width: 901px) {
   #sx-root .sx-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 72px; padding: 0 26px; }
-  #sx-root .sx-header { overflow: visible; }
+  html #sx-root .sx-header { overflow: visible !important; }
   #sx-root .sx-menu-btn { display: none; }
   #sx-root .sx-brand { position: static; transform: none; justify-self: start; }
   #sx-root .sx-nav { display: flex; align-items: center; gap: 4px; justify-self: center; }
