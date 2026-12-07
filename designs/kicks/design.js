@@ -1,4 +1,4 @@
-/* STRIDE (kicks) design - top ticker, glass header that hides on scroll down, full-screen menu,
+/* STRIDE (kicks) design - top ticker, glass header always pinned, full-screen menu,
  * WhatsApp button, scroll reveals, hero parallax, and the product page layout
  * (description moved under the order form, with an image slider in the middle). Readable on purpose. */
 (function () {
@@ -52,8 +52,7 @@
   function onScroll() {
     var y = window.scrollY;
     root.classList.toggle("sx-solid", y > 30);
-    if (y > 240 && y > lastY + 6) root.classList.add("sx-hide");
-    else if (y < lastY - 6 || y < 120) root.classList.remove("sx-hide");
+    root.classList.remove("sx-hide"); /* header always visible */
     lastY = y; ticking = false;
     var hero = document.querySelector(".sx-hero img");
     if (hero && !reduce && y < 900) hero.style.transform = "translate3d(0," + (y * 0.06).toFixed(1) + "px,0) scale(1.04)";
