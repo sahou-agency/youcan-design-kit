@@ -64,11 +64,25 @@ The demo themes no longer fake the order form. They use YouCan's own product tem
 - The kit CSS in `designs/<name>/design.css` skins the native form, gallery, price and buttons. No JS is needed for checkout.
 - `cod.js` is kept only for static landing pages without YouCan products. The demo themes do not use it.
 
+## كيفاش تربط متجر جديد بتصميم (بالعربية، خطوات بسيطة)
+
+1. فـ YouCan ديال المتجر الجديد: Store > Themes > Upload zip file، و پلودي ملف التيم ديال التصميم لي بغيتي (من Drive)، من بعد Activate.
+2. حل هاد الصفحة فـ GitHub: https://github.com/sahou-agency/youcan-design-kit/blob/main/stores.txt
+3. ضغط على أيقونة القلم (Edit this file).
+4. زيد سطر جديد فالآخر: `newstore.youcan.store = Them3`
+   - `Them1` = atelier (ملابس رجال)
+   - `Them2` = cosmetics (تجميل)
+   - `Them3` = kicks (أحذية رياضية)
+5. ضغط على Commit changes، من بعد Commit changes مرة أخرى.
+6. بعد حوالي 5 دقايق التصميم كيخدم على المتجر. ما كاين حتى ملف آخر تلمسو.
+
+ملاحظات: كتب الدومين بلا https:// و بلا www. السطر لي كيبدا ب `#` تعليق. إلا ما بانش التصميم، تأكد بلي التيم مفعّل و أن الدومين مكتوب مزيان.
+
 ## Adopt a design on a new store (Sahou or any client)
 
 1. Upload the design's theme zip as a new theme: admin > Store > Themes > Upload zip (`atelier-98-men-*.zip` or `hidaya-cosmetics-*.zip`, from the release assets or the archive). Do not overwrite the client's current theme.
 2. Create the store's real products (name, price, images, category). Variants and options work through the native variants block.
-3. Add the store hostname to `STORES` in `loader.js` (`"client.youcan.store": "atelier"`), commit, and tag a release. Make sure the theme's layout loader tag points at that release.
+3. Add one line to `stores.txt` (`client.youcan.store = Them1`) and commit. No release or theme rebuild is needed (needs a theme zip built for v1.4.0 or later; older themes use the built-in list).
 4. Edit `designs/<name>/config.js` for the brand, logo, menu, WhatsApp number and announcement text.
 5. Activate the theme. Place one test order, check it in Orders, then delete the test order.
 6. Optional: to control which products appear on the home page, change the slug lists in `sections/hd-home.liquid` or `sections/atl-home.liquid`.
