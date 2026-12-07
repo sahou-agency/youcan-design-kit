@@ -235,6 +235,27 @@ html .sx-bubble:hover em { background: var(--sx-acc); transform: translateY(-2px
   html .sx-circle { width: 128px; height: 128px; }
   html .sx-bubble em { padding: 9px 22px; font-size: 14px; margin-top: 12px; }
 }
+
+/* ---- v1.4.4: desktop navbar = logo at the start, links in the center, search + cart at the end ---- */
+#sx-root .sx-nav, #sx-root .sx-search { display: none; }
+#sx-root .sx-actions { display: flex; align-items: center; gap: 10px; }
+@media (min-width: 901px) {
+  #sx-root .sx-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 72px; padding: 0 26px; }
+  #sx-root .sx-menu-btn { display: none; }
+  #sx-root .sx-brand { position: static; transform: none; justify-self: start; }
+  #sx-root .sx-nav { display: flex; align-items: center; gap: 4px; justify-self: center; }
+  #sx-root .sx-nav a { position: relative; padding: 10px 18px; border-radius: 999px; color: var(--sx-ink); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .3s, color .3s; }
+  #sx-root .sx-nav a:hover { background: var(--sx-ink); color: var(--sx-bg); }
+  #sx-root .sx-actions { justify-self: end; }
+  #sx-root .sx-search { display: flex; align-items: center; height: 44px; border-radius: 999px; background: rgba(255, 255, 255, .7); padding-inline: 16px 4px; box-shadow: inset 0 0 0 1px var(--sx-line); transition: background .3s, box-shadow .3s; }
+  #sx-root .sx-search:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--sx-acc); }
+  #sx-root .sx-search input { width: 170px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--sx-ink); transition: width .4s var(--sx-ease); }
+  #sx-root .sx-search:focus-within input { width: 230px; }
+  #sx-root .sx-search input::placeholder { color: var(--sx-mute); }
+  #sx-root .sx-search button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--sx-ink); color: var(--sx-bg); display: grid; place-items: center; cursor: pointer; transition: background .3s; }
+  #sx-root .sx-search button:hover { background: var(--sx-acc); }
+  #sx-root .sx-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   #sx-root .sx-run, .sx-band div { animation: none !important; }
