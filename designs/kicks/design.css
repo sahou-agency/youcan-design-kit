@@ -204,6 +204,11 @@ html.sx-on yc-product-info .variants label { font-weight: 700; }
   html.sx-on .express-checkout .fields { grid-template-columns: 1fr; }
   .sx-arrow { opacity: 1; width: 38px; height: 38px; margin-top: -19px; }
 }
+
+/* gallery wrappers from the theme: keep thumbnails clean (no nested frames) */
+html.sx-on yc-product-media yc-slider, html.sx-on yc-product-media .slider-area, html.sx-on yc-product-media .slider-box, html.sx-on yc-product-media .gallery .slider-inner { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+/* keep the WhatsApp button above the phone's sticky order bar on product pages */
+@media (max-width: 860px) { html.sx-on body:has(yc-product.single-product) #sx-root .sx-wa { bottom: 92px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   #sx-root .sx-run, .sx-band div { animation: none !important; }
