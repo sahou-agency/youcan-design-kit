@@ -35,10 +35,10 @@
 #zkssshoes.youcan.store = Them3 colorstyles="brown" whatsapp="212612345678" hna bach tbdl les color u button whatsapp
 
 
-
+zkssshoes.youcan.store = Them3 colorstyles="red" whatsapp="212612345678"
 
 souqexpresse.youcan.store = Them1
 elitedxn.youcan.store = Them2
-zkssshoes.youcan.store = Them3
+#zkssshoes.youcan.store = Them3
 
 # زيد المتاجر الجداد من هنا ↓ (سطر جديد لكل متجر)
