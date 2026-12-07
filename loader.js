@@ -9,7 +9,7 @@
   var GITHUB_USER = "sahou-agency";
   var REPO = "youcan-design-kit";
   // Code version (design files). Bump with a release tag only when design code changes.
-  var VERSION = "v1.4.5";
+  var VERSION = "v1.4.6";
 
   // Friendly names -> design folder. Lower case, spaces/dashes ignored: "Them1" = "theme-1" = "them1".
   var ALIASES = {
@@ -33,6 +33,10 @@
   // The list is read from the main branch so edits go live in a few minutes, no release needed.
   var LIST_URL = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + REPO + "/main/stores.txt";
 
+  // Optional colorstyles="name" on a stores.txt line. The presets live in colors.css (repo root),
+  // read from the main branch like stores.txt, so adding a preset needs no release.
+  var COLORS_URL = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + REPO + "/main/colors.css";
+
   function norm(name) {
     return ALIASES[String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "")] || "";
   }
@@ -44,7 +48,8 @@
       line = line.replace(/#.*/, "").trim();
       if (!line) return;
       var m = line.match(/^["']?([^\s="':,]+)["']?\s*[=:,]\s*["']?([^\s"',]+)["']?/);
-      if (m) map[m[1].replace(/^https?:\/\//, "").replace(/^www\./, "").toLowerCase()] = m[2];
+      var cm = line.match(/colorstyles?\s*[=:]\s*["'“”]?([^\s"',“”]+)/i);
+      if (m) map[m[1].replace(/^https?:\/\//, "").replace(/^www\./, "").toLowerCase()] = { d: m[2], c: cm ? cm[1] : "" };
     });
     return map;
   }
@@ -79,7 +84,23 @@
 
   var fallbackDesign = FALLBACK[host] || "";
   var done = false;
-  function finish(design) { if (done) return; done = true; run(design); }
+  function finish(design, color) {
+    if (done) return; done = true;
+    if (!color || override || !window.fetch) { run(design); return; }
+    // Load the color presets first so the page does not flash the default colors.
+    var go = function () { run(design); };
+    var t2 = setTimeout(go, 1500);
+    fetch(COLORS_URL, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("colors"); return r.text(); })
+      .then(function (css) {
+        clearTimeout(t2);
+        var st = document.createElement("style"); st.id = "kit-colors"; st.textContent = css; document.head.appendChild(st);
+        var name = String(color).toLowerCase();
+        if (css.indexOf('"' + name + '"') >= 0) document.documentElement.setAttribute("data-kit-color", name);
+        go();
+      })
+      .catch(function () { clearTimeout(t2); go(); });
+  }
 
   if (override || !window.fetch) { finish(fallbackDesign); return; }
   var timer = setTimeout(function () { finish(fallbackDesign); }, 1800);
@@ -87,8 +108,8 @@
     .then(function (r) { if (!r.ok) throw new Error("list"); return r.text(); })
     .then(function (t) {
       clearTimeout(timer);
-      var raw = parse(t)[host];
-      finish(norm(raw) || fallbackDesign);
+      var rec = parse(t)[host] || {};
+      finish(norm(rec.d) || fallbackDesign, rec.c);
     })
     .catch(function () { clearTimeout(timer); finish(fallbackDesign); });
 })();
