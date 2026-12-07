@@ -10,13 +10,14 @@
   var GITHUB_USER = "sahou-agency";
   var REPO = "youcan-design-kit";
   // Use a release tag (e.g. "v1.2.1") in production so changes only go live when you tag.
-  var VERSION = "v1.2.1";
+  var VERSION = "v1.3.0";
 
   // 2) One line per store: hostname -> design folder name (inside /designs).
   var STORES = {
     "localhost": "atelier",
     "souqexpresse.youcan.store": "atelier",
-    "elitedxn.youcan.store": "cosmetics"
+    "elitedxn.youcan.store": "cosmetics",
+    "zkssshoes.youcan.store": "kicks"
     // "my-client-store.com": "atelier",
   };
 
