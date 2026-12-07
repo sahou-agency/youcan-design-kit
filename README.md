@@ -20,15 +20,15 @@ test/index.html, demo.html local test pages
 
 1. Repo: https://github.com/sahou-agency/youcan-design-kit (public, jsDelivr needs a public repo).
 2. `GITHUB_USER` and `REPO` are already set in `loader.js`.
-3. (Recommended) create a release tag `v1.1.0` and set `VERSION = "v1.1.0"`. jsDelivr caches `main`; a tag is stable. To refresh `main`, open `https://purge.jsdelivr.net/gh/sahou-agency/youcan-design-kit@main/loader.js`.
-4. Check it opens: `https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.1.0/loader.js`.
+3. (Recommended) create a release tag `v1.2.1` and set `VERSION = "v1.2.1"`. jsDelivr caches `main`; a tag is stable. To refresh `main`, open `https://purge.jsdelivr.net/gh/sahou-agency/youcan-design-kit@main/loader.js`.
+4. Check it opens: `https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.2.1/loader.js`.
 
 ## Install on a YouCan store
 
 1. YouCan admin > Store > Themes (or Settings > Custom code / Scripts, depending on your plan) and open the theme code editor.
 2. In `layout` / the main layout file, before `</body>`, add:
    ```html
-   <script src="https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.1.0/loader.js"></script>
+   <script src="https://cdn.jsdelivr.net/gh/sahou-agency/youcan-design-kit@v1.2.1/loader.js"></script>
    ```
 3. Add the store's hostname to `STORES` in `loader.js`, commit, tag a new version.
 4. Edit `designs/atelier/config.js` for the client's brand, logo, menu links and WhatsApp number.
@@ -52,10 +52,26 @@ npx serve .         # in the repo folder
 ```
 Open the store page with `?kit-base=http://localhost:3000/` to load your local files instead of the CDN, or open `test/index.html` through the server.
 
-## Slider and COD form
+## Real products and real COD orders (v1.2+)
 
-- Slider: list the theme's product-image containers in `gallerySelectors` (config.js). They become a rounded swipe slider with pill dots.
-- COD form: put `<div data-atl-cod data-name="..." data-price="449" data-currency="د.م"></div>` on the product page (add `data-demo` on test stores: shows a "no real order" message). For real orders pass `onSubmit` to `AtelierCOD.mount` and connect it to the store's order API. This part is not wired by default and is untested against YouCan.
+The demo themes no longer fake the order form. They use YouCan's own product template and express checkout, so orders are real and appear in the store's Orders.
+
+- Product page: `templates/product.json` uses the theme's `single-product` section with the blocks title, price, description, variants and `buy_button`. `config/settings_data.json` sets `checkout_type` to `express`, which renders the native cash-on-delivery form (name, phone, address, city) and sends the order through the YouCan platform.
+- Layout: `layout/theme.liquid` renders `head-config`, which loads the native scripts (`@youcan/js`, `component-product-form.js`) and `content_for_header`. Keep that line, or checkout stops working.
+- Home page: product cards are read from the store's real products by slug (`all_products["slug"]`). If none of the slugs exist, the home shows the store's own first products instead, so a new store works without edits.
+- The kit CSS in `designs/<name>/design.css` skins the native form, gallery, price and buttons. No JS is needed for checkout.
+- `cod.js` is kept only for static landing pages without YouCan products. The demo themes do not use it.
+
+## Adopt a design on a new store (Sahou or any client)
+
+1. Upload the design's theme zip as a new theme: admin > Store > Themes > Upload zip (`atelier-98-men-*.zip` or `hidaya-cosmetics-*.zip`, from the release assets or the archive). Do not overwrite the client's current theme.
+2. Create the store's real products (name, price, images, category). Variants and options work through the native variants block.
+3. Add the store hostname to `STORES` in `loader.js` (`"client.youcan.store": "atelier"`), commit, and tag a release. Make sure the theme's layout loader tag points at that release.
+4. Edit `designs/<name>/config.js` for the brand, logo, menu, WhatsApp number and announcement text.
+5. Activate the theme. Place one test order, check it in Orders, then delete the test order.
+6. Optional: to control which products appear on the home page, change the slug lists in `sections/hd-home.liquid` or `sections/atl-home.liquid`.
+
+Currency is the store's own setting (Settings > Store > Currency). Prices follow it.
 
 ## Notes
 
