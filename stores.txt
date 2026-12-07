@@ -13,6 +13,14 @@
 #     newstore.youcan.store = Them3
 #     my-shop.com = kicks
 #
+#  الألوان (اختياري):  زيد colorstyles="اسم اللون" ف نفس السطر
+#     مثال:  newstore.youcan.store = Them1 colorstyles="brown"
+#     الألوان لي كاينين: brown (بني)، orange (برتقالي)، red (أحمر)،
+#       gold (ذهبي)، green (أخضر)، blue (أزرق)، purple (بنفسجي)،
+#       pink (وردي)، teal (تركوازي)، black (أسود)
+#     بلا colorstyles = التصميم كيبقى بألوانو الأصلية.
+#     باش تزيد لون جديد: شوف الملف colors.css (فيه القالب).
+#
 #  - السطر لي كيبدا ب # هو تعليق، ما كيتقراش.
 #  - كتب الدومين بلا https:// و بلا www.
 #  - بعد ما تدير Commit، كيتفعل ف حوالي 5 دقايق.
