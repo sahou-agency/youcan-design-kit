@@ -242,6 +242,10 @@ html .sx-bubble:hover em { background: var(--sx-acc); transform: translateY(-2px
 @media (min-width: 901px) {
   #sx-root .sx-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 72px; padding: 0 26px; }
   html #sx-root .sx-header { overflow: visible !important; }
+  html #sx-root .sx-header .sx-srow { border-radius: 999px !important; box-shadow: 0 18px 40px -22px rgba(20, 22, 26, .6), inset 0 0 0 1px var(--sx-line) !important; }
+  html #sx-root .sx-header .sx-srow:focus-within { box-shadow: 0 18px 40px -22px rgba(20, 22, 26, .6), inset 0 0 0 2px var(--sx-acc) !important; }
+  html #sx-root .sx-header .sx-sbtn, html #sx-root .sx-header .sx-cart, html #sx-root .sx-header .sx-srow button { border-radius: 50% !important; }
+  #sx-root .sx-srow input::-webkit-search-cancel-button, #sx-root .sx-srow input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
   #sx-root .sx-menu-btn { display: none; }
   #sx-root .sx-brand { position: static; transform: none; justify-self: start; }
   #sx-root .sx-nav { display: flex; align-items: center; gap: 4px; justify-self: center; }
