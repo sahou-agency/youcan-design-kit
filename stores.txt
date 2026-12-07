@@ -32,6 +32,10 @@
 #  - بعد ما تدير Commit، كيتفعل ف حوالي 5 دقايق.
 #  - المتجر لازم يكون فيه ملف التيم ديال التصميم (zip) مفعّل.
 # ============================================================
+#zkssshoes.youcan.store = Them3 colorstyles="brown" whatsapp="212612345678" hna bach tbdl les color u button whatsapp
+
+
+
 
 souqexpresse.youcan.store = Them1
 elitedxn.youcan.store = Them2
