@@ -9,8 +9,8 @@
   // 1) EDIT THESE TWO LINES after you create your GitHub repo.
   var GITHUB_USER = "sahou-agency";
   var REPO = "youcan-design-kit";
-  // Use a release tag (e.g. "v1.1.0") in production so changes only go live when you tag.
-  var VERSION = "v1.1.0";
+  // Use a release tag (e.g. "v1.2.1") in production so changes only go live when you tag.
+  var VERSION = "v1.2.1";
 
   // 2) One line per store: hostname -> design folder name (inside /designs).
   var STORES = {
