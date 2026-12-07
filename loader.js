@@ -9,7 +9,7 @@
   var GITHUB_USER = "sahou-agency";
   var REPO = "youcan-design-kit";
   // Code version (design files). Bump with a release tag only when design code changes.
-  var VERSION = "v1.4.8";
+  var VERSION = "v1.4.9";
 
   // Friendly names -> design folder. Lower case, spaces/dashes ignored: "Them1" = "theme-1" = "them1".
   var ALIASES = {
