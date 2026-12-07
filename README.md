@@ -8,6 +8,7 @@ Original, readable design system for YouCan stores. One small `loader.js` maps a
 loader.js                  domain -> design mapping, loads files from jsDelivr
 designs/atelier/           men's design (ivory / ink / brass), live on souqexpresse
 designs/cosmetics/         cosmetics design "Hidaya" (blush / cream / rose, rounded, circular category bubbles)
+designs/kicks/             sneakers design "STRIDE" (sand / ink / burnt orange, motion-forward: ticker, full-screen menu, hero image with baked-in text, circular category slider, product page with the description under the order form and an image slider in the middle)
   config.js                brand, logo, menu, WhatsApp number, announcement text
   design.css               styles (RTL, Arabic)
   design.js                injects header, bottom-sheet menu, WhatsApp button, card reveal
@@ -40,6 +41,7 @@ test/index.html, demo.html local test pages
 | --- | --- | --- |
 | `atelier` | men's, ivory / ink / brass, square corners | souqexpresse.youcan.store |
 | `cosmetics` | beauty, blush / rose, soft and rounded | elitedxn.youcan.store |
+| `kicks` | sneakers, sand / ink / burnt orange, animated | zkssshoes.youcan.store |
 
 ## Add a new design
 
