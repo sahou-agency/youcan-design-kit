@@ -184,3 +184,46 @@ html.atl-on body { overflow-x: clip; }
   .atl-footer-cols { grid-template-columns: 1fr; }
   .atl-pdp { grid-template-columns: 1fr; }
 }
+
+/* ---------- Native YouCan product page + real COD checkout (v1.2.0) ---------- */
+html.atl-on yc-section { background: transparent !important; padding: 34px 0 60px !important; }
+html.atl-on yc-product.single-product { display: grid !important; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 54px; max-width: 1180px; margin: 0 auto; padding: 0 24px; align-items: start; }
+html.atl-on yc-product-media .main-image { position: relative; border-radius: 22px; overflow: hidden; background: #ece4d3; aspect-ratio: 4 / 5; }
+html.atl-on yc-product-media .main-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.atl-on yc-product-media .count { display: none !important; }
+html.atl-on yc-product-media .gallery { margin-top: 12px; }
+html.atl-on yc-product-media .gallery .slider-inner { display: flex; gap: 10px; }
+html.atl-on yc-product-media .gallery yc-slider-item { width: 84px; flex: none; }
+html.atl-on yc-product-media .gallery label.image { display: block; border-radius: 12px; overflow: hidden; border: 2px solid transparent; cursor: pointer; aspect-ratio: 1; opacity: .65; transition: opacity .3s, border-color .3s; }
+html.atl-on yc-product-media .gallery label.image:has(input:checked) { border-color: var(--atl-brass); opacity: 1; }
+html.atl-on yc-product-media .gallery label.image input { position: absolute; opacity: 0; pointer-events: none; }
+html.atl-on yc-product-media .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.atl-on yc-product-info { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; color: var(--atl-ink); }
+html.atl-on yc-product-info > p.h2 { font-size: clamp(26px, 3.2vw, 38px) !important; line-height: 1.25; font-weight: 700 !important; margin: 0 0 6px; letter-spacing: -.01em; }
+html.atl-on yc-product-info .price { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 14px; }
+html.atl-on yc-product-info .price .current { font-size: 28px !important; font-weight: 700 !important; color: var(--atl-ink); margin: 0; }
+html.atl-on yc-product-info .price .compare-at { font-size: 18px !important; font-weight: 400 !important; opacity: .45; text-decoration: line-through; margin: 0; }
+html.atl-on yc-product-info .price .compare-at[hidden] { display: none; }
+html.atl-on yc-product-info .description { font-size: 15.5px; line-height: 2; opacity: .82; border-top: 1px solid rgba(22, 20, 15, .12); border-bottom: 1px solid rgba(22, 20, 15, .12); padding: 16px 0; margin: 0 0 18px; }
+html.atl-on yc-product-info .description p { margin: 0; }
+html.atl-on .express-checkout { background: #fff; border-radius: 18px; padding: 20px 20px 8px; box-shadow: 0 18px 40px -30px rgba(22, 20, 15, .55); border: 1px solid rgba(22, 20, 15, .08); }
+html.atl-on .express-checkout .header { font-size: 14px; font-weight: 600; margin-bottom: 14px; color: var(--atl-ink); }
+html.atl-on .express-checkout .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; padding: 0 !important; border: 0 !important; }
+html.atl-on .express-checkout .fields::before, html.atl-on .express-checkout .fields::after { display: none !important; }
+html.atl-on .express-checkout .field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; }
+html.atl-on .express-checkout .field:nth-child(n+3) { grid-column: auto; }
+html.atl-on .express-checkout .field label { font-size: 12.5px; font-weight: 600; opacity: .75; }
+html.atl-on .express-checkout .field input, html.atl-on .express-checkout .field select { height: 48px; border-radius: 12px !important; border: 1px solid rgba(22, 20, 15, .2) !important; background: #fbf8f1 !important; padding: 0 14px; font-family: inherit; font-size: 14.5px; color: var(--atl-ink); transition: border-color .25s, box-shadow .25s; }
+html.atl-on .express-checkout .field input:focus { outline: none; border-color: var(--atl-brass) !important; box-shadow: 0 0 0 3px rgba(176, 141, 87, .22); }
+html.atl-on .place-order, html.atl-on yc-product-form .actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+html.atl-on .place-order button.primary, html.atl-on yc-product-form .actions button.primary { flex: 1; height: 54px; border-radius: 14px !important; border: 0 !important; background: var(--atl-ink) !important; color: var(--atl-ivory) !important; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .3s, transform .3s; }
+html.atl-on .place-order button.primary:hover, html.atl-on yc-product-form .actions button.primary:hover { background: var(--atl-brass) !important; color: var(--atl-ink) !important; transform: translateY(-2px); }
+html.atl-on yc-quantity-control { display: inline-flex; align-items: center; border: 1px solid rgba(22, 20, 15, .2); border-radius: 14px; background: #fff; overflow: hidden; height: 54px; }
+html.atl-on yc-quantity-control .yc-btn.icon { width: 40px; height: 100%; border: 0 !important; background: transparent !important; color: var(--atl-ink); cursor: pointer; }
+html.atl-on yc-quantity-control .current-quantity { min-width: 28px; text-align: center; font-weight: 700; }
+html.atl-on yc-product-info yc-variant-selector, html.atl-on yc-product-info .variants { margin: 0 0 16px; }
+html.atl-on yc-product-info .variants label, html.atl-on yc-product-info .variant label { font-weight: 700; }
+@media (max-width: 860px) {
+  html.atl-on yc-product.single-product { grid-template-columns: 1fr; gap: 26px; padding: 0 16px; }
+  html.atl-on .express-checkout .fields { grid-template-columns: 1fr; }
+}
